@@ -1,0 +1,37 @@
+MOJA BIBLIA – NASTAVENIE GOOGLE PRIHLASENIA A SYNCHRONIZÁCIE
+===============================================================
+
+DÔLEŽITÉ
+Toto je pripravený balík aplikácie. Google synchronizácia sa aktivuje až po
+vytvorení vlastného Firebase projektu a vložení jeho webovej konfigurácie.
+Bez toho bude aplikácia fungovať lokálne, ale údaje sa medzi zariadeniami
+nebudú prenášať. Ja nemám prístup k tvojmu Google/Firebase účtu a nemôžem
+vytvoriť projekt ani schváliť OAuth za teba.
+
+1. Vytvor projekt na https://console.firebase.google.com/
+2. Pridaj aplikáciu typu Web (ikona </>).
+3. Skopíruj Firebase config z nastavenia Web aplikácie.
+4. V balíku skopíruj firebase-config.example.js na firebase-config.js
+   a doplň apiKey, authDomain, projectId a appId.
+5. Firebase Console → Authentication → Get started → Sign-in method
+   → zapni Google a nastav support email.
+6. Authentication → Settings → Authorized domains:
+   pridaj doménu, na ktorej bude Moja Biblia zverejnená (HTTPS).
+7. Firestore Database → Create database.
+8. V časti Rules vlož obsah súboru firestore.rules a publikuj pravidlá.
+9. Nahraj celý obsah balíka na HTTPS hosting (napr. Firebase Hosting).
+10. Otvor rovnakú webovú adresu v Chrome na mobile aj tablete, prihlás sa
+    tým istým Google účtom a pridaj aplikáciu na plochu.
+
+SYNCHRONIZÁCIA
+- Synchronizujú sa poznámky, stav prečítania, obľúbené položky a plán.
+- Pri prvom prihlásení sa lokálne a cloudové údaje zlúčia.
+- Ak je rovnaká poznámka upravená na oboch zariadeniach, cloudová verzia
+  vyhrá pri ďalšom zlúčení. Pre citlivé poznámky si preto nechaj zálohu.
+- Offline zmeny zostávajú v zariadení; po návrate online sa synchronizácia
+  pokúsi znova.
+
+BEZPEČNOSŤ
+Firebase web config nie je heslo. Nikdy nezverejňuj servisné účty,
+súkromné kľúče ani heslo k Google účtu. Firestore pravidlá obmedzujú
+prístup ku každému používateľovi na jeho vlastné UID.
